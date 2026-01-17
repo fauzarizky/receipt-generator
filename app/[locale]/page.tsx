@@ -18,13 +18,6 @@ export default function Home() {
   const t = useTranslations("app");
   const resetInvoice = useInvoiceStore((state) => state.resetInvoice);
 
-  // Get store data for PrintableInvoice
-  const storeInfo = useInvoiceStore((state) => state.storeInfo);
-  const customerName = useInvoiceStore((state) => state.customerName);
-  const invoiceNumber = useInvoiceStore((state) => state.invoiceNumber);
-  const date = useInvoiceStore((state) => state.date);
-  const items = useInvoiceStore((state) => state.items);
-
   // Safety Reset: Ensure clean state on mount
   // This clears any stale invoice data from /view navigation
   // but preserves storeInfo (which is persisted in localStorage)
@@ -53,10 +46,10 @@ export default function Home() {
 
         {/* Screen View & Download */}
         <InvoicePreview ref={previewRef} />
-
-        {/* Print Only (hidden on screen) */}
-        <PrintableInvoice ref={printRef} storeInfo={storeInfo} customerName={customerName} invoiceNumber={invoiceNumber} date={date} items={items} />
       </main>
+
+      {/* Hidden Print Layout (A4 Paginated) */}
+      <PrintableInvoice ref={printRef} />
 
       {/* Bottom Action Bar */}
       <div className="fixed bottom-0 left-0 right-0 bg-card border-t border-border/50 p-4">

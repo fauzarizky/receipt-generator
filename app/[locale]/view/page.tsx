@@ -46,12 +46,6 @@ export default function ViewPage() {
   const resetInvoice = useInvoiceStore((state) => state.resetInvoice);
   const invoiceNumber = useInvoiceStore((state) => state.invoiceNumber);
 
-  // Get store data for PrintableInvoice
-  const storeInfo = useInvoiceStore((state) => state.storeInfo);
-  const customerName = useInvoiceStore((state) => state.customerName);
-  const date = useInvoiceStore((state) => state.date);
-  const items = useInvoiceStore((state) => state.items);
-
   // Hydrate from URL on mount
   useEffect(() => {
     const compressed = searchParams.get("data");
@@ -129,10 +123,10 @@ export default function ViewPage() {
       <main className="max-w-2xl mx-auto px-4 py-6 space-y-4 pb-24">
         {/* Screen View & Download */}
         <InvoicePreview ref={previewRef} />
-
-        {/* Print Only (hidden on screen) */}
-        <PrintableInvoice ref={printRef} storeInfo={storeInfo} customerName={customerName} invoiceNumber={invoiceNumber} date={date} items={items} />
       </main>
+
+      {/* Hidden Print Layout (A4 Paginated) */}
+      <PrintableInvoice ref={printRef} />
 
       {/* Bottom Action Bar */}
       <div className="fixed bottom-0 left-0 right-0 bg-card border-t border-border/50 p-4">

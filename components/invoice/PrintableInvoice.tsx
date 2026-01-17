@@ -5,7 +5,8 @@ import { Icon } from "@iconify/react";
 import { format } from "date-fns";
 import { Separator } from "@/components/ui/separator";
 import { formatCurrency, calculateItemTotal, calculateGrandTotal } from "@/lib/currency";
-import type { StoreInfo, InvoiceItem } from "@/types/invoice";
+import { useInvoiceStore } from "@/store/invoice-store";
+import type { InvoiceItem } from "@/types/invoice";
 
 // Utility to chunk array into pages
 const chunkArray = <T,>(array: T[], size: number): T[][] => {
@@ -16,15 +17,8 @@ const chunkArray = <T,>(array: T[], size: number): T[][] => {
   return chunks;
 };
 
-interface PrintableInvoiceProps {
-  storeInfo: StoreInfo;
-  customerName: string;
-  invoiceNumber: string;
-  date: Date;
-  items: InvoiceItem[];
-}
-
-export const PrintableInvoice = forwardRef<HTMLDivElement, PrintableInvoiceProps>(({ storeInfo, customerName, invoiceNumber, date, items }, ref) => {
+export const PrintableInvoice = forwardRef<HTMLDivElement>((props, ref) => {
+  const { storeInfo, customerName, invoiceNumber, date, items } = useInvoiceStore();
   const ITEMS_PER_PAGE = 15;
   const itemChunks = items.length > 0 ? chunkArray(items, ITEMS_PER_PAGE) : [[]];
   const grandTotal = calculateGrandTotal(items);
