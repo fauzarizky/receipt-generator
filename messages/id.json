@@ -1,0 +1,77 @@
+{
+  "app": {
+    "title": "Generator Kwitansi",
+    "settings": "Pengaturan"
+  },
+  "storeInfo": {
+    "title": "Identitas Toko",
+    "storeName": "Nama Toko",
+    "storeNamePlaceholder": "Kafe Daun Hijau",
+    "whatsappNumber": "Nomor WhatsApp",
+    "whatsappNumberPlaceholder": "+62 812 3456 7890",
+    "footerMessage": "Pesan Footer",
+    "footerMessagePlaceholder": "Terima kasih atas kunjungan Anda!",
+    "resetTooltip": "Hapus Data Toko",
+    "resetSuccess": "Data toko dihapus"
+  },
+  "invoiceDetails": {
+    "title": "Info Transaksi",
+    "customerName": "Nama Pelanggan",
+    "customerNamePlaceholder": "Nama Pelanggan",
+    "invoice": "Invoice",
+    "invoicePlaceholder": "INV-204",
+    "date": "Tanggal"
+  },
+  "items": {
+    "title": "Item",
+    "itemsCount": "{count} item",
+    "itemName": "Nama item",
+    "quantity": "Jml",
+    "price": "Harga",
+    "label_name": "Nama Barang",
+    "label_qty": "Jml",
+    "label_price": "Harga",
+    "addItem": "Tambah Item",
+    "delete": "Hapus"
+  },
+  "preview": {
+    "title": "Pratinjau",
+    "invoice": "INVOICE",
+    "invoiceNumber": "Invoice #",
+    "date": "Tanggal",
+    "customerName": "Pelanggan",
+    "item": "Item",
+    "qty": "Jml",
+    "price": "Harga",
+    "total": "Total",
+    "grandTotal": "TOTAL KESELURUHAN"
+  },
+  "actions": {
+    "reset": "Reset",
+    "resetStore": "Reset Toko",
+    "print": "Cetak / PDF",
+    "download": "Unduh Gambar",
+    "download_success": "Invoice berhasil diunduh!",
+    "download_error": "Gagal mengunduh gambar",
+    "exporting": "Mengekspor...",
+    "copyLink": "Salin Tautan",
+    "copy_success": "Tautan disalin! Kirim ke pelanggan Anda.",
+    "copy_error": "Gagal menyalin tautan",
+    "linkCopied": "Tautan disalin!",
+    "shareWhatsApp": "Bagikan via WhatsApp"
+  },
+  "alerts": {
+    "longUrlTitle": "Tautan akan panjang",
+    "longUrlDescription": "Anda memiliki >10 item. Tautan aman tetapi akan sangat panjang."
+  },
+  "toast": {
+    "load_success": "Invoice dimuat dari tautan!",
+    "error_load": "Gagal memuat invoice dari tautan."
+  },
+  "view": {
+    "title": "Tampilan Invoice",
+    "subtitle": "Pratinjau invoice (hanya-baca)",
+    "backToEditor": "Kembali ke Editor",
+    "createYourOwn": "Buat Invoice Sendiri"
+  }
+}

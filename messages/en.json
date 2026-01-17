@@ -1,0 +1,77 @@
+{
+  "app": {
+    "title": "KwitansiKu",
+    "settings": "Settings"
+  },
+  "storeInfo": {
+    "title": "Store Identity",
+    "storeName": "Store Name",
+    "storeNamePlaceholder": "Green Leaf Cafe",
+    "whatsappNumber": "WhatsApp Number",
+    "whatsappNumberPlaceholder": "+1 555 0123",
+    "footerMessage": "Footer Message",
+    "footerMessagePlaceholder": "Thank you for your visit!",
+    "resetTooltip": "Reset Store Data",
+    "resetSuccess": "Store data cleared"
+  },
+  "invoiceDetails": {
+    "title": "Transaction Info",
+    "customerName": "Customer Name",
+    "customerNamePlaceholder": "Alex Johnson",
+    "invoice": "Invoice",
+    "invoicePlaceholder": "INV-204",
+    "date": "Date"
+  },
+  "items": {
+    "title": "Items",
+    "itemsCount": "{count} items",
+    "itemName": "Item name",
+    "quantity": "Qty",
+    "price": "Price",
+    "label_name": "Item Name",
+    "label_qty": "Qty",
+    "label_price": "Price",
+    "addItem": "Add Item",
+    "delete": "Delete"
+  },
+  "preview": {
+    "title": "Preview",
+    "invoice": "INVOICE",
+    "invoiceNumber": "Invoice #",
+    "date": "Date",
+    "customerName": "Customer",
+    "item": "Item",
+    "qty": "Qty",
+    "price": "Price",
+    "total": "Total",
+    "grandTotal": "GRAND TOTAL"
+  },
+  "actions": {
+    "reset": "Reset",
+    "resetStore": "Reset Store",
+    "print": "Print / PDF",
+    "download": "Download Image",
+    "download_success": "Invoice downloaded!",
+    "download_error": "Failed to download image",
+    "exporting": "Exporting...",
+    "copyLink": "Copy Link",
+    "copy_success": "Link copied! Send it to your customer.",
+    "copy_error": "Failed to copy link",
+    "linkCopied": "Link copied!",
+    "shareWhatsApp": "Share via WhatsApp"
+  },
+  "alerts": {
+    "longUrlTitle": "Link will be long",
+    "longUrlDescription": "You have >10 items. The link is safe but will be very long."
+  },
+  "toast": {
+    "load_success": "Invoice loaded from link!",
+    "error_load": "Failed to load invoice from link."
+  },
+  "view": {
+    "title": "Invoice View",
+    "subtitle": "Read-only invoice preview",
+    "backToEditor": "Back to Editor",
+    "createYourOwn": "Create Your Own Invoice"
+  }
+}
