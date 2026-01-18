@@ -74,7 +74,7 @@ graph TD
     G -->|react-to-print| J[A4 PDF/Print]
     H -->|LZ-String| K[Compressed URL]
 
-    K -->|Recipient Opens| L[/view Route]
+    K -->|Recipient Opens| L["View Route"]
     L -->|Decompress| M[Read-only Preview]
 ```
 
