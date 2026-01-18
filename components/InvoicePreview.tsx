@@ -22,7 +22,7 @@ export const InvoicePreview = forwardRef<HTMLDivElement>((props, ref) => {
         </div>
       </CardHeader>
       <CardContent>
-        <div ref={ref} className="bg-white p-8 rounded-lg min-h-[400px]">
+        <div ref={ref} className="w-full bg-white p-8 rounded-lg min-h-[400px]">
           {/* Receipt Header - Professional Layout */}
           <div className="flex justify-between items-start mb-6">
             {/* Left Side - Store Info */}

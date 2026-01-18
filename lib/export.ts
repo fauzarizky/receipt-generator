@@ -5,10 +5,12 @@ import { toPng } from "html-to-image";
  */
 export async function exportToPng(element: HTMLElement, fileName: string = "invoice.png"): Promise<void> {
   try {
+    // Element is already 800px wide with proper styling (ExportInvoice component)
+    // No need for style overrides - just capture it!
     const dataUrl = await toPng(element, {
       quality: 1,
-      pixelRatio: 2,
-      backgroundColor: "#ffffff",
+      pixelRatio: 3, // High resolution for crisp text (2400px effective width)
+      cacheBust: true, // Prevent caching issues
     });
 
     const link = document.createElement("a");

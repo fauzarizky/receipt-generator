@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import * as LZString from "lz-string";
 import { useInvoiceStore } from "@/store/invoice-store";
 import { InvoicePreview } from "@/components/InvoicePreview";
+import { ExportInvoice } from "@/components/ExportInvoice";
 import { PrintableInvoice } from "@/components/invoice/PrintableInvoice";
 import { PrintAction } from "@/components/PrintAction";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,8 @@ interface ShareableInvoiceData {
 
 export default function ViewPage() {
   const searchParams = useSearchParams();
-  const previewRef = useRef<HTMLDivElement>(null); // For download
+  const previewRef = useRef<HTMLDivElement>(null); // For screen view only
+  const exportRef = useRef<HTMLDivElement>(null); // For image export (800px fixed)
   const printRef = useRef<HTMLDivElement>(null); // For print
   const t = useTranslations("actions");
   const tView = useTranslations("view");
@@ -93,11 +95,11 @@ export default function ViewPage() {
   }, [searchParams, setStoreInfo, setInvoiceData, resetInvoice, tToast]);
 
   const handleDownload = async () => {
-    if (!previewRef.current) return;
+    if (!exportRef.current) return;
 
     setIsExporting(true);
     try {
-      await exportToPng(previewRef.current, `invoice-${invoiceNumber || "receipt"}.png`);
+      await exportToPng(exportRef.current, `invoice-${invoiceNumber || "receipt"}.png`);
       toast.success(t("download_success") || "Invoice downloaded!");
     } catch (error) {
       console.error("Failed to export:", error);
@@ -127,6 +129,9 @@ export default function ViewPage() {
 
       {/* Hidden Print Layout (A4 Paginated) */}
       <PrintableInvoice ref={printRef} />
+
+      {/* Hidden Export Layout (800px Fixed Width for Image Download) */}
+      <ExportInvoice ref={exportRef} />
 
       {/* Bottom Action Bar */}
       <div className="fixed bottom-0 left-0 right-0 bg-card border-t border-border/50 p-4">
